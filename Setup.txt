@@ -1,0 +1,70 @@
+Connecting two Windows computers directly via an Ethernet cable is an efficient way to transfer large files without needing a router or an active internet connection.
+
+Here is the step-by-step guide to setting up a Peer-to-Peer (P2P) network.
+
+---
+
+### Phase 1: Physical Connection and Network Discovery
+
+1. **Connect the Cable:** Plug one end of the Ethernet cable into the LAN port of Computer A and the other into Computer B.
+2. **Enable Sharing:** On **both** computers, go to **Control Panel > Network and Internet > Network and Sharing Center > Change advanced sharing settings**.
+3. Under the **All Networks** tab:
+* Select **Turn on sharing so anyone with network access can read and write files**.
+* Select **Turn off password protected sharing** (this makes the process easier, though you should turn it back on after you're finished).
+
+
+
+---
+
+### Phase 2: Manual IP Configuration
+
+Since there is no router to assign IP addresses automatically, you must set them manually.
+
+**On Computer A:**
+
+1. Go to **Settings > Network & Internet > Ethernet**.
+2. Click on **Edit** next to **IP assignment** (or "Change adapter options" in older Windows versions).
+3. Select **Manual** and toggle on **IPv4**.
+4. Enter the following:
+* **IP address:** `192.168.1.1`
+* **Subnet mask:** `255.255.255.0`
+* **Gateway:** Leave blank.
+
+
+5. Save.
+
+**On Computer B:**
+
+1. Follow the same steps but use a different IP address:
+* **IP address:** `192.168.1.2`
+* **Subnet mask:** `255.255.255.0`
+* **Gateway:** Leave blank.
+
+
+2. Save.
+
+---
+
+### Phase 3: Sharing the Folder
+
+Now that the computers can "see" each other, you need to grant permission to the specific folder you want to move.
+
+1. Right-click the folder you want to transfer.
+2. Select **Give access to > Specific people...**
+3. In the dropdown menu, select **Everyone** and click **Add**.
+4. Change the **Permission Level** for "Everyone" to **Read/Write**.
+5. Click **Share** and then **Done**.
+
+---
+
+### Phase 4: Accessing the Files
+
+1. On the computer that is *receiving* the files, press `Win + R` on your keyboard.
+2. Type `\\192.168.1.1` (if you are accessing Computer A) or `\\192.168.1.2` (if you are accessing Computer B) and hit **Enter**.
+3. A window will pop up showing the shared folders. You can now copy and paste the files to your local drive.
+
+---
+
+**Quick Tip:** If the computers don't show up immediately, try disabling the Windows Firewall temporarily on both devices, as it can sometimes block P2P pings.
+
+Would you like me to help you troubleshoot if the computers are unable to ping each other?
